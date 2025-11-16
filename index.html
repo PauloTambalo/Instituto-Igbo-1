@@ -7,19 +7,43 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
+  <header class="site-header header--brand">
+    <div class="container header-inner navbar">
+      <a href="index.html" class="brand" aria-label="Instituto Igbo home">
         <img src="img/logo.png" alt="Logotipo Instituto Igbo" class="logo">
-        <span class="brand-name">Instituto Igbo</span>
+        <span class="brand-name brand-accent">Instituto Igbo</span>
       </a>
-      <nav aria-label="Navegação principal" class="nav">
+
+      <nav aria-label="Navegação principal" class="nav" role="navigation">
         <ul class="menu">
+          <li><a href="index.html" class="menu-link">Início</a></li>
+          <li tabindex="0">
+            <a href="#" class="menu-link">Projetos ▾</a>
+            <div class="submenu" role="menu">
+              <a href="projetos.html">Oficinas</a>
+              <a href="projetos.html#voluntario">Voluntariado</a>
+              <a href="projetos.html#roupas">Doação de Roupas</a>
+              <a href="projetos.html#saude">Saúde Básica</a>
+              <a href="projetos.html#doar">Doações Financeiras</a>
+            </div>
+          </li>
+          <li><a href="cadastro.html" class="menu-link">Cadastro</a></li>
+          <li><button class="btn btn-gold" data-open-modal="modal-doacao">Doar</button></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <div class="mobile-menu" role="dialog" aria-modal="true" style="display:none">
+        <ul class="menu mobile">
           <li><a href="index.html">Início</a></li>
           <li><a href="projetos.html">Projetos</a></li>
           <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="#" data-open-modal="modal-doacao">Doar</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -31,36 +55,68 @@
       </div>
     </section>
 
-    <section class="sobre container" aria-labelledby="sobre-title">
-      <h2 id="sobre-title">Sobre o Instituto</h2>
-      <article>
-        <p>O Instituto Igbo atua para divulgar e preservar conhecimentos das religiões de matriz africana, promovendo aulas de dança, música e rodas de conhecimento ancestral. Nosso trabalho é pautado pelo respeito às tradições, educação e conexão comunitária.</p>
-      </article>
+    <section class="sobre container section" aria-labelledby="sobre-title">
+      <div class="grid">
+        <div class="col-8">
+          <h2 id="sobre-title">Sobre o Instituto</h2>
+          <article class="card">
+            <p>O Instituto Igbo atua para divulgar e preservar conhecimentos das religiões de matriz africana, promovendo aulas de dança, música e rodas de conhecimento ancestral. Nosso trabalho é pautado pelo respeito às tradições, educação e conexão comunitária.</p>
+            <div class="card__meta">
+              <span class="badge">Cultura</span>
+              <span class="small text-muted">Atualizado: 2025</span>
+            </div>
+          </article>
+        </div>
 
-      <aside aria-labelledby="contato-title" class="contato">
-        <h3 id="contato-title">Contato</h3>
-        <address>
-          <p>Rua Ibiporã, 12 - São Paulo - SP</p>
-          <p>Email: <a href="mailto:contato@institutoigbo.org">contato@institutoigbo.com</a></p>
-          <p>Telefone: (11) 998477-5090</p>
-        </address>
-      </aside>
+        <aside class="col-4 contato card" aria-labelledby="contato-title">
+          <h3 id="contato-title">Contato</h3>
+          <address>
+            <p>Rua Ibiporã, 12 - São Paulo - SP</p>
+            <p>Email: <a href="mailto:contato@institutoigbo.org">contato@institutoigbo.org</a></p>
+            <p>Telefone: (11) 99847-75090</p>
+          </address>
+        </aside>
+      </div>
     </section>
 
-    <section class="galeria container" aria-labelledby="galeria-title">
+    <section class="galeria container section" aria-labelledby="galeria-title">
       <h2 id="galeria-title">Galeria de Atividades</h2>
-      <figure>
-        <img src="img/placeholder.png" alt="Voluntários e atividades do Instituto Igbo">
-        <figcaption>Oficina de percussão e dança — foto ilustrativa.</figcaption>
-      </figure>
+      <div class="grid">
+        <div class="col-6">
+          <figure class="card">
+            <img src="img/danca.png" alt="Voluntários e atividades do Instituto Igbo">
+            <figcaption>Oficina de percussão e dança — foto ilustrativa.</figcaption>
+          </figure>
+        </div>
+        <div class="col-6">
+          <article class="card">
+            <h3>Oficinas e Roda</h3>
+            <p>Oficinas de percussão, dança e rodas de conversa sobre tradição e ancestralidade.</p>
+            <div class="card__meta">
+              <span class="badge">Participar</span>
+              <a href="projetos.html" class="btn btn-primary">Saiba mais</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
       <p>&copy; <span id="ano"></span> Instituto Igbo. Todos os direitos reservados.</p>
     </div>
   </footer>
+
+  <!-- Modal -->
+  <div id="modal-doacao" class="modal" aria-hidden="true">
+    <div class="modal__dialog" role="document">
+      <button class="close-btn" aria-label="Fechar">✕</button>
+      <h2>Doar ao Instituto Igbo</h2>
+      <p>Seu apoio viabiliza oficinas e projetos.</p>
+      <a class="btn btn-primary" href="cadastro.html#doar-form">Doar Agora</a>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
 </body>

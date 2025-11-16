@@ -1,40 +1,69 @@
-// Insere ano no rodapé
-document.getElementById('ano')?.textContent = new Date().getFullYear();
-document.getElementById('ano2')?.textContent = new Date().getFullYear();
+// script.js - hamburger toggle, modal open/close, toast simple
+document.addEventListener('DOMContentLoaded', () => {
+  // insert current year
+  document.getElementById('ano')?.textContent = new Date().getFullYear();
+  document.getElementById('ano2')?.textContent = new Date().getFullYear();
 
-// Máscaras simples (sem lib) para CPF, telefone e CEP
-function cpfMask(value){
-  return value.replace(/\D/g,'').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
-}
+  // hamburger toggle
+  const burger = document.querySelector('.hamburger');
+  const mobileMenu = document.querySelector('.mobile-menu');
 
-function telefoneMask(value){
-  return value.replace(/\D/g,'').replace(/(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');
-}
+  if(burger && mobileMenu){
+    burger.addEventListener('click', () => {
+      const open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', !open);
+      if(open){
+        mobileMenu.style.display = 'none';
+      } else {
+        mobileMenu.style.display = 'block';
+      }
+    });
+  }
 
-function cepMask(value){
-  return value.replace(/\D/g,'').replace(/(\d{5})(\d)/,'$1-$2');
-}
+  // modal open/close
+  document.querySelectorAll('[data-open-modal]').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const id = e.currentTarget.dataset.openModal;
+      const modal = document.getElementById(id);
+      modal?.classList.add('open');
+      modal?.setAttribute('aria-hidden','false');
+    });
+  });
+  document.querySelectorAll('.modal .close-btn').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      e.currentTarget.closest('.modal')?.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.modal').forEach(modal=>{
+    modal.addEventListener('click', e=>{
+      if(e.target === modal) modal.classList.remove('open');
+    });
+  });
 
-window.addEventListener('DOMContentLoaded', function(){
-  const cpf = document.getElementById('cpf');
-  const tel = document.getElementById('telefone');
-  const cep = document.getElementById('cep');
+  // toast
+  function showToast(message, timeout = 3500){
+    let wrap = document.querySelector('.toast-wrap');
+    if(!wrap){
+      wrap = document.createElement('div'); wrap.className='toast-wrap';
+      document.body.appendChild(wrap);
+    }
+    const t = document.createElement('div'); t.className='toast'; t.textContent = message;
+    wrap.appendChild(t);
+    setTimeout(()=> t.classList.add('hide'), timeout-300);
+    setTimeout(()=> t.remove(), timeout);
+  }
 
-  if(cpf){ cpf.addEventListener('input', e => { e.target.value = cpfMask(e.target.value); }); }
-  if(tel){ tel.addEventListener('input', e => { e.target.value = telefoneMask(e.target.value); }); }
-  if(cep){ cep.addEventListener('input', e => { e.target.value = cepMask(e.target.value); }); }
-
+  // form simple simulation
   const form = document.getElementById('cadastroForm');
   if(form){
     form.addEventListener('submit', function(ev){
+      ev.preventDefault();
       if(!form.checkValidity()){
-        ev.preventDefault();
-        alert('Por favor, verifique os campos preenchidos e corrija os erros antes de enviar.');
-      } else {
-        ev.preventDefault();
-        alert('Cadastro enviado com sucesso (simulação).');
-        form.reset();
+        alert('Por favor, corrija os campos inválidos.');
+        return;
       }
+      showToast('Cadastro enviado (simulação). Obrigado!');
+      form.reset();
     });
   }
 });

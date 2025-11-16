@@ -1,55 +1,7 @@
-/* Instituto Igbo — estilos minimalistas com tons frios e referências ao tema */
-:root{
-  --azul-primario: #0b3d91;
-  --azul-claro: #3b82f6;
-  --branco: #ffffff;
-  --prata: #cfcfcf;
-  --ouro: #d4af37;
-  --texto: #111827;
-  --container-max: 1000px;
-}
+@import url('base.css');
+@import url('layout.css');
+@import url('components.css');
+@import url('utilities.css');
+@import url('themes.css');
 
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-  color:var(--texto);
-  background: linear-gradient(180deg,var(--branco) 0%, #f7fbff 100%);
-  line-height:1.5;
-}
-
-.container{max-width:var(--container-max);margin:0 auto;padding:1rem}
-
-.site-header{background:transparent;padding:.75rem 0;position:sticky;top:0;z-index:10}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
-.logo{height:48px;width:48px;border-radius:8px;box-shadow:0 2px 6px rgba(11,61,145,0.12)}
-.brand-name{font-weight:700;color:var(--azul-primario)}
-.nav .menu{list-style:none;display:flex;gap:1rem}
-.menu a{text-decoration:none;color:var(--azul-primario);padding:.35rem .6rem;border-radius:6px}
-.menu a:hover{background:rgba(59,130,246,0.08)}
-
-.hero{padding:2.4rem 0;background:linear-gradient(90deg,var(--azul-claro),#e8f0ff);color:var(--branco)}
-.hero .lead{opacity:0.95;max-width:70ch}
-
-.sobre{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 0}
-.sobre article{flex:1}
-.contato{width:320px;background:linear-gradient(180deg,var(--branco),#fbfdff);padding:1rem;border-radius:8px;border:1px solid var(--prata)}
-
-.galeria figure{margin:1rem 0}
-.galeria img{width:100%;height:auto;border-radius:8px;display:block}
-
-.site-footer{background:transparent;padding:1.25rem 0;margin-top:2rem;border-top:1px solid rgba(11,61,145,0.06)}
-
-.projeto{border:1px solid rgba(11,61,145,0.06);padding:1rem;margin:1rem 0;border-radius:8px;background:linear-gradient(180deg, rgba(11,61,145,0.02), rgba(255,255,255,0.6))}
-.btn{display:inline-block;padding:.55rem 1rem;border-radius:8px;background:var(--azul-primario);color:var(--branco);text-decoration:none;font-weight:600}
-
-form fieldset{border:1px solid #e6eefc;padding:1rem;margin-bottom:1rem;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(243,248,255,0.6))}
-label{display:block;margin:.5rem 0;font-size:.95rem}
-input,select,textarea{width:100%;padding:.6rem;border:1px solid #dbeafe;border-radius:6px;background:var(--branco)}
-input:focus,select:focus,textarea:focus{outline:2px solid rgba(59,130,246,0.18)}
-
-@media (min-width:900px){
-  .sobre{align-items:flex-start}
-  .contato{position:relative;right:0;top:0}
-}
+.logo{width:160px;height:auto}
